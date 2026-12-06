@@ -108,6 +108,9 @@ namespace BloonsArchipelago.Utils
             { "PreGamePrep", 4 }, { "FitFarmers", 4 }, { "AmbushTech", 4 },
             { "BudgetCashDrops", 5 }, { "SupaThrive", 5 },
             { "GrandPrixSpree", 6 },
+            { "ExplosiveEntry", 2 }, { "ComortaratedStrike", 6 }, { "CoralSharpening", 3 }, { "MakeASplash", 4 },
+            { "TheOceansChosen", 6 }, { "TheEarlyBird", 1 }, { "LaserBeamSharks", 2 }, { "Philosoraptors", 3 },
+            { "DegreesOfInsight", 6 }, { "SunsEnlighten", 6 }, { "UnitedInOurDifferences", 7 },
         };
 
         private static List<string> BuildProgressiveKnowledge(int count)
@@ -193,7 +196,7 @@ namespace BloonsArchipelago.Utils
             { "Primary Monkeys", new[] { "DartMonkey", "BoomerangMonkey", "BombShooter", "TackShooter", "IceMonkey", "GlueGunner", "Desperado" } },
             { "Military Monkeys", new[] { "SniperMonkey", "MonkeySub", "MonkeyBuccaneer", "MonkeyAce", "HeliPilot", "MortarMonkey", "DartlingGunner" } },
             { "Magic Monkeys", new[] { "WizardMonkey", "SuperMonkey", "NinjaMonkey", "Alchemist", "Druid", "Mermonkey", "Skywarden" } },
-            { "Support Monkeys", new[] { "BananaFarm", "SpikeFactory", "MonkeyVillage", "EngineerMonkey", "BeastHandler" } },
+            { "Support Monkeys", new[] { "BananaFarm", "SpikeFactory", "MonkeyVillage", "EngineerMonkey", "BeastHandler", "Bloonscrapper" } },
         };
 
         public bool PopTierChecksEnabled = false;
@@ -494,7 +497,10 @@ namespace BloonsArchipelago.Utils
             }
 
             if (slotData.ContainsKey("deathLink") && (bool)slotData["deathLink"])
+            {
                 deathLinkForcedOn = true;
+                BloonsArchipelago.SetDeathLinkSetting(true);
+            }
             ApplyDeathLinkToggle(deathLinkForcedOn || BloonsArchipelago.DeathLinkSetting);
 
             if (slotData.ContainsKey("options") && slotData["options"] is Newtonsoft.Json.Linq.JObject slotOptions
@@ -955,7 +961,6 @@ namespace BloonsArchipelago.Utils
         public void ApplyDeathLinkToggle(bool enabled)
         {
             if (deathLinkService == null || !Connected) return;
-            if (deathLinkForcedOn) enabled = true;
             try
             {
                 if (enabled && !deathLinkEnabled)

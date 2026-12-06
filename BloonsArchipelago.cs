@@ -124,6 +124,7 @@ public class BloonsArchipelago : BloonsTD6Mod
         onValueChanged = new System.Action<bool>(v => sessionHandler?.ApplyDeathLinkToggle(v)),
     };
     public static bool DeathLinkSetting => deathLink;
+    public static void SetDeathLinkSetting(bool v) => deathLink.SetValue(v);
     static readonly ModSettingBool trapLink = new(false)
     {
         displayName = "Trap Link",
